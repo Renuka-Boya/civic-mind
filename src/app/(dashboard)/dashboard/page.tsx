@@ -2,7 +2,7 @@
  * @file src/app/(dashboard)/dashboard/page.tsx
  * @description Citizen Dashboard page.
  * Displays user profile metrics, stats summaries, realtime notifications,
- * and a realtime list of reports with animated card transitions.
+ * and a realtime list of reports with animated card transitions...
  */
 
 "use client";
@@ -15,7 +15,8 @@ import Link from "next/link";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { db, COLLECTIONS } from "@/services/firebase/firestore";
 import { CivicReport } from "@/types";
-import { Clock, CheckCircle2, XCircle, AlertCircle, ArrowRight, Sparkles, ShieldAlert, Wrench,
+import {
+  Clock, CheckCircle2, XCircle, AlertCircle, ArrowRight, Sparkles, ShieldAlert, Wrench,
   Zap,
   LayoutDashboard,
   User,
@@ -51,7 +52,7 @@ export default function CitizenDashboardPage() {
         snapshot.forEach((docSnap) => {
           reportsList.push({ id: docSnap.id, ...docSnap.data() } as CivicReport);
         });
-        
+
         // Sort in memory by createdAt descending
         reportsList.sort((a, b) => {
           const timeA = new Date(a.timestamps?.createdAt || 0).getTime();
@@ -153,7 +154,7 @@ export default function CitizenDashboardPage() {
               <span className="hidden sm:inline">CivicMind</span>
               <span className="sm:hidden w-8 h-8 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white shadow-md text-sm font-black tracking-normal">CM</span>
             </Link>
-            
+
             {/* Desktop Navbar */}
             <nav className="hidden md:flex bg-slate-100/80 p-1.5 rounded-full border border-slate-200/50 items-center gap-1 text-[10px] font-black uppercase tracking-widest relative">
               <Link href="/dashboard" className="relative px-4 py-2 rounded-full transition-all text-blue-600">
@@ -171,11 +172,11 @@ export default function CitizenDashboardPage() {
           <div className="flex items-center gap-2 sm:gap-4">
             {/* Notification Center component integrated */}
             <NotificationCenter />
-            
+
             <Link href="/reports/new" className="hidden sm:block">
               <Button size="sm" variant="primary">Report Issue</Button>
             </Link>
-            
+
             <Link href="/profile" className="flex items-center gap-2 hover:opacity-80 transition" title="View Profile">
               {profile?.avatarUrl ? (
                 <img src={profile.avatarUrl} alt="Avatar" className="w-7 h-7 rounded-full border border-white/80 object-cover shadow-sm" />
@@ -292,7 +293,7 @@ export default function CitizenDashboardPage() {
                       >
                         {/* Interactive glow border on hover */}
                         <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-transparent group-hover:bg-blue-500 transition-all duration-200" />
-                        
+
                         <div className="flex-1 flex flex-col gap-1.5 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-650 bg-blue-100/70 border border-blue-200/50 px-2 py-0.5 rounded">
@@ -333,7 +334,7 @@ export default function CitizenDashboardPage() {
             )}
           </div>
         </main>
-        
+
         {/* Mobile Bottom Navigation */}
         <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-slate-200/80 bg-white/90 backdrop-blur-2xl py-2 px-6 flex justify-around items-center shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
           <Link href="/dashboard" className="flex flex-col items-center gap-1 p-2 text-blue-600">
