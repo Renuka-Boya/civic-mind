@@ -2,7 +2,7 @@
  * @file src/app/(dashboard)/dashboard/page.tsx
  * @description Citizen Dashboard page.
  * Displays user profile metrics, stats summaries, realtime notifications,
- * and a realtime list of reports with animated card transitions...
+ * and a realtime list of reports with animated card transitions.
  */
 
 "use client";
