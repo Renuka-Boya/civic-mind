@@ -13,7 +13,7 @@ export default function LandingPage() {
       {/* Decorative Pastel Background Blobs */}
       <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-200/40 blur-[120px] pointer-events-none animate-blob" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-purple-200/30 blur-[130px] pointer-events-none animate-blob animation-delay-2000" />
-      
+
       {/* Header Navigation */}
       <header className="sticky top-0 z-40 w-full border-b border-slate-100 bg-white/70 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
